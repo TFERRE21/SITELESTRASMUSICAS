@@ -282,7 +282,7 @@ async function serveStatic(req, res, pathname) {
     // Catalog-only song URLs do not yet provide substantial original editorial content.
     // Keep them navigable for visitors without submitting thin pages to search indexes.
     if (decoded.startsWith("/musica/") && path.basename(filePath) === "index.html") {
-      body = body.replace(/<meta name="robots" content="[^"]*"\\s*\\/?\\s*>/i, '<meta name="robots" content="noindex,follow">');
+      body = body.replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex,follow">');
     }
     // Deliver song-specific metadata in the initial HTML so crawlers can identify each song URL.
     if (decoded.startsWith("/musica/") && path.basename(filePath) === "index.html") {
